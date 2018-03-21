@@ -77,7 +77,7 @@ $ServerRebootCheck = Invoke-Command -ComputerName $Computer -Credential $credent
 $ServerRebootStatus += "Hostname:" + $Computer + " Pending:" + $ServerRebootCheck +" | "
 } #End Foreach
 Write-host $ServerRebootStatus
-# Check the status to see if any system was flagged as true and then check to see if the check is running against test or development servers
+#Check the status to see if any system was flagged as true and then check to see if the check is running against test or development servers
 If ($ServerRebootStatus -match "True" -AND $ServerRebootStatus -match "WP" ){
     $ProdServersIdentifiedWithIssue = $ServerRebootStatus | Select-string "True"
     $ExitCode = 1
